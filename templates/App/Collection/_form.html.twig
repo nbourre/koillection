@@ -34,6 +34,11 @@
                 <div class="s12 l5 offset-l1 xl4 offset-xl2">
                     {{ form_row(form.visibility, {'label' : 'label.visibility', 'attr': {'data-controller': 'select--visibility'}} ) }}
                 </div>
+                {% if form.applyVisibilityToDescendants is defined %}
+                    <div class="s12 l5 xl4">
+                        {{ form_row(form.applyVisibilityToDescendants, {'label' : 'label.apply_visibility_to_descendants'} ) }}
+                    </div>
+                {% endif %}
             </div>
 
             <h3 class="header s12">{{ 'collection.items_settings'|trans }}</h3>

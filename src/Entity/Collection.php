@@ -464,6 +464,23 @@ class Collection implements LoggableInterface, BreadcrumbableInterface, Cacheabl
         return $this;
     }
 
+    /**
+     * Copy this collection's visibility to every item and sub-collection below it.
+     */
+    public function applyVisibilityToDescendants(): self
+    {
+        foreach ($this->getItems() as $item) {
+            $item->setVisibility($this->visibility);
+        }
+
+        foreach ($this->getChildren() as $child) {
+            $child->setVisibility($this->visibility);
+            $child->applyVisibilityToDescendants();
+        }
+
+        return $this;
+    }
+
     protected function getVisibleChildren(): iterable
     {
         yield from $this->getData();

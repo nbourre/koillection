@@ -4303,5 +4303,11 @@
         <target>Select at least one item to import</target>
       </segment>
     </unit>
+    <unit id="fA3Ea6i" name="label.apply_visibility_to_descendants">
+      <segment state="translated">
+        <source>Also apply to all items and sub-collections</source>
+        <target>Also apply to all items and sub-collections</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

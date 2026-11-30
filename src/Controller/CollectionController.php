@@ -165,10 +165,14 @@ class CollectionController extends AbstractController
         ChoiceListRepository $choiceListRepository,
         ManagerRegistry $managerRegistry,
     ): Response {
-        $form = $this->createForm(CollectionType::class, $collection);
+        $form = $this->createForm(CollectionType::class, $collection, ['allow_visibility_propagation' => true]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            if (true === $form->get('applyVisibilityToDescendants')->getData()) {
+                $collection->applyVisibilityToDescendants();
+            }
+
             $managerRegistry->getManager()->flush();
             $this->addFlash('notice', $translator->trans('message.collection_edited', ['collection' => $collection->getTitle()]));
 

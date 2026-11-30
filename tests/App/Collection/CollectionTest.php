@@ -199,6 +199,52 @@ class CollectionTest extends AppTestCase
         $this->assertSame('Frieren', $crawler->filter('h1')->text());
     }
 
+    public function test_can_edit_collection_and_apply_visibility_to_descendants(): void
+    {
+        // Arrange
+        $user = UserFactory::createOne();
+        $this->client->loginUser($user);
+
+        $collection = CollectionFactory::createOne(['owner' => $user, 'visibility' => VisibilityEnum::VISIBILITY_PRIVATE]);
+        $item = ItemFactory::createOne(['collection' => $collection, 'owner' => $user, 'visibility' => VisibilityEnum::VISIBILITY_PRIVATE]);
+        $child = CollectionFactory::createOne(['parent' => $collection, 'owner' => $user, 'visibility' => VisibilityEnum::VISIBILITY_INTERNAL]);
+        $childItem = ItemFactory::createOne(['collection' => $child, 'owner' => $user, 'visibility' => VisibilityEnum::VISIBILITY_PRIVATE]);
+
+        // Act
+        $this->client->request(Request::METHOD_GET, '/collections/' . $collection->getId() . '/edit');
+        $this->client->submitForm('Submit', [
+            'collection[visibility]' => VisibilityEnum::VISIBILITY_PUBLIC,
+            'collection[applyVisibilityToDescendants]' => true,
+        ]);
+
+        // Assert
+        $this->assertResponseIsSuccessful();
+        CollectionFactory::assert()->exists(['id' => $collection->getId(), 'visibility' => VisibilityEnum::VISIBILITY_PUBLIC, 'finalVisibility' => VisibilityEnum::VISIBILITY_PUBLIC]);
+        CollectionFactory::assert()->exists(['id' => $child->getId(), 'visibility' => VisibilityEnum::VISIBILITY_PUBLIC, 'finalVisibility' => VisibilityEnum::VISIBILITY_PUBLIC]);
+        ItemFactory::assert()->exists(['id' => $item->getId(), 'visibility' => VisibilityEnum::VISIBILITY_PUBLIC, 'finalVisibility' => VisibilityEnum::VISIBILITY_PUBLIC]);
+        ItemFactory::assert()->exists(['id' => $childItem->getId(), 'visibility' => VisibilityEnum::VISIBILITY_PUBLIC, 'finalVisibility' => VisibilityEnum::VISIBILITY_PUBLIC]);
+    }
+
+    public function test_can_edit_collection_visibility_without_changing_descendants(): void
+    {
+        // Arrange
+        $user = UserFactory::createOne();
+        $this->client->loginUser($user);
+
+        $collection = CollectionFactory::createOne(['owner' => $user, 'visibility' => VisibilityEnum::VISIBILITY_PRIVATE]);
+        $item = ItemFactory::createOne(['collection' => $collection, 'owner' => $user, 'visibility' => VisibilityEnum::VISIBILITY_PRIVATE]);
+
+        // Act
+        $this->client->request(Request::METHOD_GET, '/collections/' . $collection->getId() . '/edit');
+        $this->client->submitForm('Submit', [
+            'collection[visibility]' => VisibilityEnum::VISIBILITY_PUBLIC,
+        ]);
+
+        // Assert
+        $this->assertResponseIsSuccessful();
+        ItemFactory::assert()->exists(['id' => $item->getId(), 'visibility' => VisibilityEnum::VISIBILITY_PRIVATE, 'finalVisibility' => VisibilityEnum::VISIBILITY_PRIVATE]);
+    }
+
     public function test_can_edit_collection(): void
     {
         // Arrange
