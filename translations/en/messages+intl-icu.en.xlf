@@ -4327,5 +4327,11 @@
         <target>Item {item} has been duplicated</target>
       </segment>
     </unit>
+    <unit id="fA3Ea6i" name="label.apply_visibility_to_descendants">
+      <segment state="translated">
+        <source>Also apply to all items and sub-collections</source>
+        <target>Also apply to all items and sub-collections</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

@@ -121,6 +121,13 @@ class CollectionType extends AbstractType
             ])
         ;
 
+        if (true === $options['allow_visibility_propagation']) {
+            $builder->add('applyVisibilityToDescendants', CheckboxType::class, [
+                'required' => false,
+                'mapped' => false,
+            ]);
+        }
+
         if ($this->featureChecker->isFeatureEnabled('templates')) {
             $builder->add('template', EntityType::class, [
                 'class' => Template::class,
@@ -140,6 +147,9 @@ class CollectionType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Collection::class,
+            'allow_visibility_propagation' => false,
         ]);
+
+        $resolver->setAllowedTypes('allow_visibility_propagation', 'bool');
     }
 }
