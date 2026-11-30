@@ -82,7 +82,11 @@
             {% if preview_label is defined %}
                 <label class="file-preview-label" for="{{ id }}">{{ preview_label|trans }}</label>
             {% endif %}
-            <div class="file-preview" data-controller="preview" data-preview-default-image-value="{{ asset('build/images/default.png') }}">
+            <div class="file-preview"
+                 data-controller="preview paste-image"
+                 data-action="paste@window->paste-image#onPaste mouseenter->paste-image#activate focusin->paste-image#activate click->paste-image#activate"
+                 data-preview-default-image-value="{{ asset('build/images/default.png') }}"
+            >
                 <div class="file-preview-image">
                     <label class="file-label">
                         {% if form.parent.vars.value.image is not null %}
@@ -99,11 +103,14 @@
                         <input {{ block('widget_attributes') }}
                                 data-action="change->preview#load"
                                 data-preview-target="input"
+                                data-paste-image-target="input"
                                 type="file"
                                 class="hidden"
                                 accept="image/png, image/jpeg, image/jpg, image/webp, image/avif"
                         />
                     </label>
+                    <div class="file-preview-actions">
+                        {{ include('App/_partials/_form/_paste_image_button.html.twig') }}
                     {% if form.parent.deleteImage is defined %}
                         <button type="button"
                                 class="btn waves-effect waves-light btn-cancel"
@@ -113,6 +120,7 @@
                             <i class="fa fa-trash fa-fw"></i>
                         </button>
                     {% endif %}
+                    </div>
                 </div>
                 {% if form.parent.deleteImage is defined %}
                     <span class="hidden">{{ form_row(form.parent.deleteImage, {'attr': {'data-preview-target': 'deleteCheckbox'}}) }}</span>

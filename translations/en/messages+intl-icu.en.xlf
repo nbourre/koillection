@@ -3247,6 +3247,12 @@
         <target>Cancel modifications</target>
       </segment>
     </unit>
+    <unit id="pX7cL2q" name="tooltip.paste_image">
+      <segment state="translated">
+        <source>Paste image from clipboard</source>
+        <target>Paste image from clipboard</target>
+      </segment>
+    </unit>
     <unit id="2S05T7l" name="tooltip.remove_image">
       <segment state="translated">
         <source>Remove image</source>

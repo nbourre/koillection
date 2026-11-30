@@ -1,4 +1,6 @@
-<div class="input-field image-preview-wrapper image-field s9 m5 row-file datum-input-field" data-controller="preview">
+<div class="input-field image-preview-wrapper image-field s9 m5 row-file datum-input-field" data-controller="preview paste-image"
+     data-action="paste@window->paste-image#onPaste mouseenter->paste-image#activate focusin->paste-image#activate click->paste-image#activate"
+>
     <label class="file-label">
         {% if datum is defined and datum.image is not null %}
             <img data-preview-target="image"
@@ -17,7 +19,9 @@
                name="{{ entity }}[data][{{ iteration }}][fileImage]"
                class="has-preview hidden"
                accept="image/png, image/jpeg, image/webp, image/avif"
+               data-paste-image-target="input"
                data-additional-data-target="value"
         >
     </label>
+    {{ include('App/_partials/_form/_paste_image_button.html.twig') }}
 </div>
