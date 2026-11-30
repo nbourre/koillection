@@ -151,5 +151,11 @@
         <target>Предмет {item} продубльовано</target>
       </segment>
     </unit>
+    <unit id="pVz4hQe" name="message.entity_is_private">
+      <segment state="translated">
+        <source>This page is private, you can't share it. Change its visibility (or the visibility of its parent) to share it.</source>
+        <target>Ця сторінка приватна, нею не можна поділитися. Змініть її видимість (або видимість батьківського елемента), щоб поділитися нею.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

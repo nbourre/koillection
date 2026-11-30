@@ -4333,5 +4333,11 @@
         <target>Appliquer aussi à tous les objets et sous-collections</target>
       </segment>
     </unit>
+    <unit id="pVz4hQe" name="message.entity_is_private">
+      <segment state="translated">
+        <source>This page is private, you can't share it. Change its visibility (or the visibility of its parent) to share it.</source>
+        <target>Cette page est privée, vous ne pouvez pas la partager. Changez sa visibilité (ou celle de son parent) pour la partager.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
