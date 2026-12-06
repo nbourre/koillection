@@ -2215,6 +2215,20 @@ form[name="search"] input[type="checkbox"] + span, form[name="search_history"] i
     cursor: pointer;
 }
 
+.set-main-image {
+    cursor: pointer;
+    display: flex;
+    margin: auto;
+}
+
+.set-main-image:hover {
+    color: #ffb300;
+}
+
+.set-main-image.hidden {
+    display: none;
+}
+
 .datum .preview-image {
     max-height: 130px;
     max-width: 100%;
