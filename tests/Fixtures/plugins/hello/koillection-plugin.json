@@ -1,0 +1,12 @@
+{
+    "id": "hello",
+    "name": "Hello",
+    "version": "1.0.0",
+    "description": "Minimal plugin used by the tests.",
+    "bundle": "Koillection\\Plugin\\Hello\\HelloPlugin",
+    "namespace": "Koillection\\Plugin\\Hello\\",
+    "assets": {
+        "js": ["hello.js"],
+        "css": ["hello.css"]
+    }
+}

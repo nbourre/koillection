@@ -60,6 +60,8 @@
             {{ reprise_entry_script_tags('app') }}
             <script src="{{ asset('build/materialize.min.js') }}"></script>
         {% endblock %}
+
+        {{ plugin_assets() }}
     </head>
     <body class="
             {{ is_granted('IS_AUTHENTICATED_REMEMBERED') == false and context == 'default' ? 'unauthorized ' }}

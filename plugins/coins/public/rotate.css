@@ -1,0 +1,11 @@
+.lg-outer img.lg-image {
+    touch-action: none;
+}
+
+.lg-outer img.lg-image.coins-rotatable {
+    cursor: grab;
+}
+
+.lg-outer img.lg-image.coins-rotating {
+    cursor: grabbing;
+}
