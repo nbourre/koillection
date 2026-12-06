@@ -3259,6 +3259,12 @@
         <target>Remove thumbnail</target>
       </segment>
     </unit>
+    <unit id="mI4nTp7" name="tooltip.use_as_main_image">
+      <segment state="translated">
+        <source>Use as main image</source>
+        <target>Use as main image</target>
+      </segment>
+    </unit>
     <unit id="8QwwFtM" name="title.custom_css">
       <segment state="translated">
         <source>Custom CSS</source>
