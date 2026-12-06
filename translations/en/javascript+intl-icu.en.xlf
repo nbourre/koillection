@@ -205,5 +205,17 @@
         <target>Expected format :</target>
       </segment>
     </unit>
+    <unit id="Kq3vN8d" name="message.clipboard_no_image">
+      <segment state="translated">
+        <source>The clipboard does not contain an image.</source>
+        <target>The clipboard does not contain an image.</target>
+      </segment>
+    </unit>
+    <unit id="Wm5rT1z" name="message.clipboard_read_error">
+      <segment state="translated">
+        <source>Unable to read the clipboard. Check that the browser is allowed to access it.</source>
+        <target>Unable to read the clipboard. Check that the browser is allowed to access it.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
