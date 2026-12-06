@@ -145,6 +145,12 @@
         <target>Дублювати</target>
       </segment>
     </unit>
+    <unit id="mI4nTp7" name="tooltip.use_as_main_image">
+      <segment state="translated">
+        <source>Use as main image</source>
+        <target>Використати як основне зображення</target>
+      </segment>
+    </unit>
     <unit id="bNc5P8P" name="message.item_duplicated">
       <segment state="translated">
         <source>Item {item} has been duplicated</source>

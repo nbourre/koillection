@@ -7,6 +7,24 @@
         <target>Ocak</target>
       </segment>
     </unit>
+    <unit id="Hb6sQ2w" name="message.main_image_replaced">
+      <segment state="translated">
+        <source>Main image replaced. Save to keep the change.</source>
+        <target>Ana görsel değiştirildi. Değişikliği korumak için kaydedin.</target>
+      </segment>
+    </unit>
+    <unit id="Zr8yV3k" name="message.main_image_no_image">
+      <segment state="translated">
+        <source>This field does not have an image yet.</source>
+        <target>Bu alanda henüz görsel yok.</target>
+      </segment>
+    </unit>
+    <unit id="Lq2xD9f" name="message.main_image_load_error">
+      <segment state="translated">
+        <source>Unable to load this image.</source>
+        <target>Bu görsel yüklenemiyor.</target>
+      </segment>
+    </unit>
     <unit id="u5P6LMj" name="global.months.february">
       <segment state="translated">
         <source>February</source>

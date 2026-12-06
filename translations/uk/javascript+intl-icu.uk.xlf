@@ -7,6 +7,24 @@
         <target>Січень</target>
       </segment>
     </unit>
+    <unit id="Hb6sQ2w" name="message.main_image_replaced">
+      <segment state="translated">
+        <source>Main image replaced. Save to keep the change.</source>
+        <target>Основне зображення замінено. Збережіть, щоб застосувати зміну.</target>
+      </segment>
+    </unit>
+    <unit id="Zr8yV3k" name="message.main_image_no_image">
+      <segment state="translated">
+        <source>This field does not have an image yet.</source>
+        <target>У цьому полі ще немає зображення.</target>
+      </segment>
+    </unit>
+    <unit id="Lq2xD9f" name="message.main_image_load_error">
+      <segment state="translated">
+        <source>Unable to load this image.</source>
+        <target>Не вдалося завантажити це зображення.</target>
+      </segment>
+    </unit>
     <unit id="u5P6LMj" name="global.months.february">
       <segment state="translated">
         <source>February</source>

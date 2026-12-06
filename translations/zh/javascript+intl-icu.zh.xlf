@@ -7,6 +7,24 @@
         <target>一月</target>
       </segment>
     </unit>
+    <unit id="Hb6sQ2w" name="message.main_image_replaced">
+      <segment state="translated">
+        <source>Main image replaced. Save to keep the change.</source>
+        <target>主图片已替换。请保存以保留更改。</target>
+      </segment>
+    </unit>
+    <unit id="Zr8yV3k" name="message.main_image_no_image">
+      <segment state="translated">
+        <source>This field does not have an image yet.</source>
+        <target>此字段还没有图片。</target>
+      </segment>
+    </unit>
+    <unit id="Lq2xD9f" name="message.main_image_load_error">
+      <segment state="translated">
+        <source>Unable to load this image.</source>
+        <target>无法加载此图片。</target>
+      </segment>
+    </unit>
     <unit id="u5P6LMj" name="global.months.february">
       <segment state="translated">
         <source>February</source>

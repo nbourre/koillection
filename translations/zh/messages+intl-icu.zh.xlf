@@ -703,6 +703,12 @@
         <target>编辑</target>
       </segment>
     </unit>
+    <unit id="mI4nTp7" name="tooltip.use_as_main_image">
+      <segment state="translated">
+        <source>Use as main image</source>
+        <target>用作主图片</target>
+      </segment>
+    </unit>
     <unit id="335X_OI" name="tab.overview">
       <segment state="translated">
         <source>Overview</source>
