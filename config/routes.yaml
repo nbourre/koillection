@@ -10,6 +10,12 @@ api_controllers:
     namespace: App\Api\Controller
   type: attribute
 
+plugin_controllers:
+  resource:
+    path: ../src/Plugin/Controller/
+    namespace: App\Plugin\Controller
+  type: attribute
+
 kernel:
   resource: ../src/Kernel.php
   type: attribute

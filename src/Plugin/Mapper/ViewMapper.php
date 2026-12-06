@@ -83,5 +83,4 @@ final class ViewMapper
 
         return $views;
     }
-
 }
