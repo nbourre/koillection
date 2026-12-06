@@ -649,6 +649,12 @@
         <target>Düzenle</target>
       </segment>
     </unit>
+    <unit id="mI4nTp7" name="tooltip.use_as_main_image">
+      <segment state="translated">
+        <source>Use as main image</source>
+        <target>Ana görsel olarak kullan</target>
+      </segment>
+    </unit>
     <unit id="335X_OI" name="tab.overview">
       <segment state="translated">
         <source>Overview</source>
