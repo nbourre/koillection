@@ -2,7 +2,8 @@
 // address of the same coin in the Numista API, which the built-in JSON scraper can read.
 // numista.com pages are behind a bot check, the API is not (it needs a free key, see README).
 
-const PAGE = /^https?:\/\/(?:(\w{2})\.)?numista\.com\/catalogue\/(?:pieces|note|exonumia)(\d+)\.html/i;
+// Long addresses (fr.numista.com/catalogue/pieces11027.html) and short ones (fr.numista.com/11027).
+const PAGE = /^https?:\/\/(?:(\w+)\.)?numista\.com\/(?:catalogue\/(?:pieces|note|exonumia))?(\d+)(?:\.html)?(?:[/?#]|$)/i;
 const API_LANGUAGES = ['en', 'es', 'fr'];
 
 function toApiUrl(url) {
