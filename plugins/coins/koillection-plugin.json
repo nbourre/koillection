@@ -1,12 +1,17 @@
 {
     "id": "coins",
     "name": "Coins",
-    "version": "0.1.0",
-    "description": "Tools for coin collections. Rotate the obverse or reverse in the image viewer by dragging from its edge, to read circular legends.",
+    "version": "0.2.0",
+    "description": "Tools for coin collections. Rotate the obverse or reverse in the image viewer by dragging from its edge, to read circular legends. Ready-made scrapers for Numista (API) and Coins and Canada.",
     "bundle": "Koillection\\Plugin\\Coins\\CoinsPlugin",
     "namespace": "Koillection\\Plugin\\Coins\\",
     "assets": {
-        "js": ["rotate.js"],
-        "css": ["rotate.css"]
+        "js": [
+            "rotate.js",
+            "numista.js"
+        ],
+        "css": [
+            "rotate.css"
+        ]
     }
 }

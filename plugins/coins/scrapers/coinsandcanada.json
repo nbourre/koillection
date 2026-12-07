@@ -1,0 +1,75 @@
+{
+    "name": "Coins and Canada",
+    "namePath": "#normalize-space((//h2)[1])#",
+    "imagePath": "#//a[@data-fancybox='monnaie']/@href#",
+    "urlPattern": "coinsandcanada.com",
+    "contentType": "html",
+    "dataPaths": [
+        {
+            "name": "Variété",
+            "path": "#normalize-space(((//table[contains(@class,'values')])[1]//tr[td])[1]/td[1])#",
+            "type": "text",
+            "position": 0
+        },
+        {
+            "name": "Tirage",
+            "path": "#normalize-space((//li[strong[starts-with(normalize-space(.),'Mintage')]])[1]/ul)#",
+            "type": "text",
+            "position": 1
+        },
+        {
+            "name": "Composition",
+            "path": "#normalize-space(substring-after((//li[strong[starts-with(normalize-space(.),'Alloy')]])[1], ':'))#",
+            "type": "text",
+            "position": 2
+        },
+        {
+            "name": "Poids",
+            "path": "#normalize-space(substring-after((//li[strong[starts-with(normalize-space(.),'Weight')]])[1], ':'))#",
+            "type": "text",
+            "position": 3
+        },
+        {
+            "name": "Diamètre",
+            "path": "#normalize-space(substring-after((//li[strong[starts-with(normalize-space(.),'Diameter')]])[1], ':'))#",
+            "type": "text",
+            "position": 4
+        },
+        {
+            "name": "Tranche",
+            "path": "#normalize-space(substring-after((//li[strong[starts-with(normalize-space(.),'Edge')]])[1], ':'))#",
+            "type": "text",
+            "position": 5
+        },
+        {
+            "name": "Légende avers",
+            "path": "#normalize-space(substring-after((//li[strong[starts-with(normalize-space(.),'Legend')]])[1]//li[1], ':'))#",
+            "type": "text",
+            "position": 6
+        },
+        {
+            "name": "Légende revers",
+            "path": "#normalize-space(substring-after((//li[strong[starts-with(normalize-space(.),'Legend')]])[1]//li[2], ':'))#",
+            "type": "text",
+            "position": 7
+        },
+        {
+            "name": "Graveur avers",
+            "path": "#normalize-space(substring-after((//li[strong[starts-with(normalize-space(.),'Designer')]])[1]//li[1], ':'))#",
+            "type": "text",
+            "position": 8
+        },
+        {
+            "name": "Graveur revers",
+            "path": "#normalize-space(substring-after((//li[strong[starts-with(normalize-space(.),'Designer')]])[1]//li[2], ':'))#",
+            "type": "text",
+            "position": 9
+        },
+        {
+            "name": "Valeur VF-20 (CAD)",
+            "path": "#normalize-space(((//table[contains(@class,'values')])[1]//tr[td])[1]/td[6])#",
+            "type": "price",
+            "position": 10
+        }
+    ]
+}
