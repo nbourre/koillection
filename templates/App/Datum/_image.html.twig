@@ -1,5 +1,6 @@
-<div class="input-field image-preview-wrapper image-field s9 m5 row-file datum-input-field" data-controller="preview paste-image additional-image-scraping"
+<div class="input-field image-preview-wrapper image-field s9 m5 row-file datum-input-field" data-controller="preview paste-image image-editor additional-image-scraping"
      data-action="paste@window->paste-image#onPaste mouseenter->paste-image#activate focusin->paste-image#activate click->paste-image#activate"
+     {% if datum.image ?? null %}data-image-editor-url-value="{{ asset(datum.image) }}"{% endif %}
 >
     <label class="file-label">
         {% if datum is defined and datum.image is not null %}
@@ -20,6 +21,7 @@
                class="has-preview hidden"
                accept="image/png, image/jpeg, image/webp, image/avif"
                data-paste-image-target="input"
+               data-image-editor-target="input"
                data-additional-data-target="value"
         >
 
@@ -31,4 +33,5 @@
         >
     </label>
     {{ include('App/_partials/_form/_paste_image_button.html.twig') }}
+    {{ include('App/_partials/_form/_edit_image_button.html.twig') }}
 </div>

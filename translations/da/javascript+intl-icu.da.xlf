@@ -205,5 +205,119 @@
         <target>Listeelementværdi</target>
       </segment>
     </unit>
+    <unit id="OhbVrpo" name="label.image_editor">
+      <segment state="translated">
+        <source>Image editor</source>
+        <target>Billedredigering</target>
+      </segment>
+    </unit>
+    <unit id="iVgRV5I" name="label.image_editor_rotate_left">
+      <segment state="translated">
+        <source>Rotate left</source>
+        <target>Rotér til venstre</target>
+      </segment>
+    </unit>
+    <unit id="fLBcbfn" name="label.image_editor_rotate_right">
+      <segment state="translated">
+        <source>Rotate right</source>
+        <target>Rotér til højre</target>
+      </segment>
+    </unit>
+    <unit id="oGMbJmT" name="label.image_editor_flip_horizontal">
+      <segment state="translated">
+        <source>Flip horizontally</source>
+        <target>Spejlvend vandret</target>
+      </segment>
+    </unit>
+    <unit id="PSIAoCL" name="label.image_editor_flip_vertical">
+      <segment state="translated">
+        <source>Flip vertically</source>
+        <target>Spejlvend lodret</target>
+      </segment>
+    </unit>
+    <unit id="rZ3aWZk" name="label.image_editor_crop">
+      <segment state="translated">
+        <source>Crop</source>
+        <target>Beskær</target>
+      </segment>
+    </unit>
+    <unit id="SBvrjn9" name="label.image_editor_square">
+      <segment state="translated">
+        <source>Square crop</source>
+        <target>Kvadratisk beskæring</target>
+      </segment>
+    </unit>
+    <unit id="Wvgfygw" name="label.image_editor_auto_levels">
+      <segment state="translated">
+        <source>Auto levels</source>
+        <target>Automatiske niveauer</target>
+      </segment>
+    </unit>
+    <unit id="2wMqZcU" name="label.image_editor_angle">
+      <segment state="translated">
+        <source>Straighten</source>
+        <target>Ret op</target>
+      </segment>
+    </unit>
+    <unit id="DIh7yfJ" name="label.image_editor_brightness">
+      <segment state="translated">
+        <source>Brightness</source>
+        <target>Lysstyrke</target>
+      </segment>
+    </unit>
+    <unit id="s1ON43x" name="label.image_editor_contrast">
+      <segment state="translated">
+        <source>Contrast</source>
+        <target>Kontrast</target>
+      </segment>
+    </unit>
+    <unit id="KmTecQo" name="label.image_editor_saturation">
+      <segment state="translated">
+        <source>Saturation</source>
+        <target>Mætning</target>
+      </segment>
+    </unit>
+    <unit id="Xsf2o3g" name="label.image_editor_sharpness">
+      <segment state="translated">
+        <source>Sharpness</source>
+        <target>Skarphed</target>
+      </segment>
+    </unit>
+    <unit id="yrDO1xk" name="btn.image_editor_reset">
+      <segment state="translated">
+        <source>Reset</source>
+        <target>Nulstil</target>
+      </segment>
+    </unit>
+    <unit id="xwnQrS7" name="btn.image_editor_cancel">
+      <segment state="translated">
+        <source>Cancel</source>
+        <target>Annuller</target>
+      </segment>
+    </unit>
+    <unit id="RPeMOkI" name="btn.image_editor_apply">
+      <segment state="translated">
+        <source>Apply</source>
+        <target>Anvend</target>
+      </segment>
+    </unit>
+    <unit id="UpkDyr7" name="message.image_editor_no_image">
+      <segment state="translated">
+        <source>There is no image to edit yet.</source>
+        <target>Der er endnu intet billede at redigere.</target>
+      </segment>
+    </unit>
+    <unit id="OSJoRu1" name="message.image_editor_load_error">
+      <segment state="translated">
+        <source>Unable to load the image.</source>
+        <target>Kunne ikke indlæse billedet.</target>
+      </segment>
+    </unit>
+    <unit id="XXdo0cZ" name="message.image_editor_save_error">
+      <segment state="translated">
+        <source>Unable to save the edited image.</source>
+        <target>Kunne ikke gemme det redigerede billede.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

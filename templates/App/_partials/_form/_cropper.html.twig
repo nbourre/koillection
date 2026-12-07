@@ -1,6 +1,6 @@
 {% block cropper %}
     <div class="row row-file"
-         data-controller="croppie paste-image"
+         data-controller="croppie paste-image image-editor"
          data-action="scraping:newCroppieImage@window->croppie#injectCroppie paste@window->paste-image#onPaste mouseenter->paste-image#activate focusin->paste-image#activate click->paste-image#activate"
     >
         <div class="s12 l5 offset-l1 xl4 offset-xl2">
@@ -13,10 +13,12 @@
                        accept="image/png, image/jpeg, image/webp, image/avif"
                        data-croppie-target="input"
                        data-paste-image-target="input"
+                       data-image-editor-target="input"
                        data-action="change->croppie#loadImage"
                 >
             </label>
             {{ include('App/_partials/_form/_paste_image_button.html.twig') }}
+            {{ include('App/_partials/_form/_edit_image_button.html.twig') }}
             {% if form.vars.value %}
                 <button type="button"
                         class="btn waves-effect waves-light btn-cancel"

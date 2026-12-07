@@ -4000,5 +4000,11 @@
         <target>Deze pagina is privé, je kan ze niet delen. Wijzig de zichtbaarheid (of die van het bovenliggende item) om ze te delen.</target>
       </segment>
     </unit>
+    <unit id="uzren68" name="tooltip.edit_image">
+      <segment state="translated">
+        <source>Edit image</source>
+        <target>Afbeelding bewerken</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

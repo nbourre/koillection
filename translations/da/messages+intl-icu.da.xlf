@@ -3211,5 +3211,11 @@
         <target>Denne side er privat, du kan ikke dele den. Skift dens synlighed (eller dens overordnedes synlighed) for at dele den.</target>
       </segment>
     </unit>
+    <unit id="uzren68" name="tooltip.edit_image">
+      <segment state="translated">
+        <source>Edit image</source>
+        <target>Rediger billede</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

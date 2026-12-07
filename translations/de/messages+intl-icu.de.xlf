@@ -3979,5 +3979,11 @@
         <target>Diese Seite ist privat, Sie können sie nicht teilen. Ändern Sie ihre Sichtbarkeit (oder die ihres übergeordneten Elements), um sie zu teilen.</target>
       </segment>
     </unit>
+    <unit id="uzren68" name="tooltip.edit_image">
+      <segment state="translated">
+        <source>Edit image</source>
+        <target>Bild bearbeiten</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
