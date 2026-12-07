@@ -3823,5 +3823,11 @@
         <target>Эта страница закрыта, ею нельзя поделиться. Измените её видимость (или видимость родительского элемента), чтобы поделиться ею.</target>
       </segment>
     </unit>
+    <unit id="uzren68" name="tooltip.edit_image">
+      <segment state="translated">
+        <source>Edit image</source>
+        <target>Редактировать изображение</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

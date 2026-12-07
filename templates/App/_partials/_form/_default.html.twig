@@ -83,9 +83,10 @@
                 <label class="file-preview-label" for="{{ id }}">{{ preview_label|trans }}</label>
             {% endif %}
             <div class="file-preview"
-                 data-controller="preview paste-image"
+                 data-controller="preview paste-image image-editor"
                  data-action="paste@window->paste-image#onPaste mouseenter->paste-image#activate focusin->paste-image#activate click->paste-image#activate"
                  data-preview-default-image-value="{{ asset('build/images/default.png') }}"
+                 {% if form.parent.vars.value.image ?? null %}data-image-editor-url-value="{{ asset(form.parent.vars.value.image) }}"{% endif %}
             >
                 <div class="file-preview-image">
                     <label class="file-label">
@@ -104,6 +105,7 @@
                                 data-action="change->preview#load"
                                 data-preview-target="input"
                                 data-paste-image-target="input"
+                                data-image-editor-target="input"
                                 type="file"
                                 class="hidden"
                                 accept="image/png, image/jpeg, image/jpg, image/webp, image/avif"
@@ -111,6 +113,7 @@
                     </label>
                     <div class="file-preview-actions">
                         {{ include('App/_partials/_form/_paste_image_button.html.twig') }}
+                        {{ include('App/_partials/_form/_edit_image_button.html.twig') }}
                     {% if form.parent.deleteImage is defined %}
                         <button type="button"
                                 class="btn waves-effect waves-light btn-cancel"

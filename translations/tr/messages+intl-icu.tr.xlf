@@ -1057,5 +1057,11 @@
         <target>Bu sayfa gizli, paylaşamazsınız. Paylaşmak için görünürlüğünü (veya üst öğesinin görünürlüğünü) değiştirin.</target>
       </segment>
     </unit>
+    <unit id="uzren68" name="tooltip.edit_image">
+      <segment state="translated">
+        <source>Edit image</source>
+        <target>Görüntüyü düzenle</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

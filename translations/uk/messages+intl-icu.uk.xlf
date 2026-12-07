@@ -163,5 +163,11 @@
         <target>Ця сторінка приватна, нею не можна поділитися. Змініть її видимість (або видимість батьківського елемента), щоб поділитися нею.</target>
       </segment>
     </unit>
+    <unit id="uzren68" name="tooltip.edit_image">
+      <segment state="translated">
+        <source>Edit image</source>
+        <target>Редагувати зображення</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

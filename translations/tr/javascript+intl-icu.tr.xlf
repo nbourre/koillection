@@ -205,5 +205,119 @@
         <target>Liste ögesi değeri</target>
       </segment>
     </unit>
+    <unit id="OhbVrpo" name="label.image_editor">
+      <segment state="translated">
+        <source>Image editor</source>
+        <target>Görüntü düzenleyici</target>
+      </segment>
+    </unit>
+    <unit id="iVgRV5I" name="label.image_editor_rotate_left">
+      <segment state="translated">
+        <source>Rotate left</source>
+        <target>Sola döndür</target>
+      </segment>
+    </unit>
+    <unit id="fLBcbfn" name="label.image_editor_rotate_right">
+      <segment state="translated">
+        <source>Rotate right</source>
+        <target>Sağa döndür</target>
+      </segment>
+    </unit>
+    <unit id="oGMbJmT" name="label.image_editor_flip_horizontal">
+      <segment state="translated">
+        <source>Flip horizontally</source>
+        <target>Yatay çevir</target>
+      </segment>
+    </unit>
+    <unit id="PSIAoCL" name="label.image_editor_flip_vertical">
+      <segment state="translated">
+        <source>Flip vertically</source>
+        <target>Dikey çevir</target>
+      </segment>
+    </unit>
+    <unit id="rZ3aWZk" name="label.image_editor_crop">
+      <segment state="translated">
+        <source>Crop</source>
+        <target>Kırp</target>
+      </segment>
+    </unit>
+    <unit id="SBvrjn9" name="label.image_editor_square">
+      <segment state="translated">
+        <source>Square crop</source>
+        <target>Kare kırpma</target>
+      </segment>
+    </unit>
+    <unit id="Wvgfygw" name="label.image_editor_auto_levels">
+      <segment state="translated">
+        <source>Auto levels</source>
+        <target>Otomatik seviyeler</target>
+      </segment>
+    </unit>
+    <unit id="2wMqZcU" name="label.image_editor_angle">
+      <segment state="translated">
+        <source>Straighten</source>
+        <target>Düzelt</target>
+      </segment>
+    </unit>
+    <unit id="DIh7yfJ" name="label.image_editor_brightness">
+      <segment state="translated">
+        <source>Brightness</source>
+        <target>Parlaklık</target>
+      </segment>
+    </unit>
+    <unit id="s1ON43x" name="label.image_editor_contrast">
+      <segment state="translated">
+        <source>Contrast</source>
+        <target>Kontrast</target>
+      </segment>
+    </unit>
+    <unit id="KmTecQo" name="label.image_editor_saturation">
+      <segment state="translated">
+        <source>Saturation</source>
+        <target>Doygunluk</target>
+      </segment>
+    </unit>
+    <unit id="Xsf2o3g" name="label.image_editor_sharpness">
+      <segment state="translated">
+        <source>Sharpness</source>
+        <target>Keskinlik</target>
+      </segment>
+    </unit>
+    <unit id="yrDO1xk" name="btn.image_editor_reset">
+      <segment state="translated">
+        <source>Reset</source>
+        <target>Sıfırla</target>
+      </segment>
+    </unit>
+    <unit id="xwnQrS7" name="btn.image_editor_cancel">
+      <segment state="translated">
+        <source>Cancel</source>
+        <target>İptal</target>
+      </segment>
+    </unit>
+    <unit id="RPeMOkI" name="btn.image_editor_apply">
+      <segment state="translated">
+        <source>Apply</source>
+        <target>Uygula</target>
+      </segment>
+    </unit>
+    <unit id="UpkDyr7" name="message.image_editor_no_image">
+      <segment state="translated">
+        <source>There is no image to edit yet.</source>
+        <target>Henüz düzenlenecek bir görüntü yok.</target>
+      </segment>
+    </unit>
+    <unit id="OSJoRu1" name="message.image_editor_load_error">
+      <segment state="translated">
+        <source>Unable to load the image.</source>
+        <target>Görüntü yüklenemedi.</target>
+      </segment>
+    </unit>
+    <unit id="XXdo0cZ" name="message.image_editor_save_error">
+      <segment state="translated">
+        <source>Unable to save the edited image.</source>
+        <target>Düzenlenen görüntü kaydedilemedi.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

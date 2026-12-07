@@ -3997,5 +3997,11 @@
         <target>此页面为私有，无法分享。请更改其可见性（或其上级的可见性）后再分享。</target>
       </segment>
     </unit>
+    <unit id="uzren68" name="tooltip.edit_image">
+      <segment state="translated">
+        <source>Edit image</source>
+        <target>编辑图片</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
