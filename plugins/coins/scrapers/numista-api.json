@@ -1,0 +1,27 @@
+{
+    "name": "Numista",
+    "namePath": "#title# (#min_year#-#max_year#)",
+    "imagePath": "#obverse.picture#",
+    "urlPattern": "numista.com",
+    "contentType": "json",
+    "dataPaths": [
+        {"name": "Pays", "path": "#issuer.name#", "type": "text", "position": 0},
+        {"name": "Valeur faciale", "path": "#value.text#", "type": "text", "position": 1},
+        {"name": "Années", "path": "#min_year#-#max_year#", "type": "text", "position": 2},
+        {"name": "Composition", "path": "#composition.text#", "type": "text", "position": 3},
+        {"name": "Poids (g)", "path": "#weight#", "type": "text", "position": 4},
+        {"name": "Diamètre (mm)", "path": "#size#", "type": "text", "position": 5},
+        {"name": "Épaisseur (mm)", "path": "#thickness#", "type": "text", "position": 6},
+        {"name": "Forme", "path": "#shape#", "type": "text", "position": 7},
+        {"name": "Tranche", "path": "#edge.description#", "type": "text", "position": 8},
+        {"name": "Avers", "path": "#obverse.description#", "type": "textarea", "position": 9},
+        {"name": "Légende avers", "path": "#obverse.lettering#", "type": "text", "position": 10},
+        {"name": "Revers", "path": "#reverse.description#", "type": "textarea", "position": 11},
+        {"name": "Légende revers", "path": "#reverse.lettering#", "type": "text", "position": 12},
+        {"name": "Graveurs", "path": "#obverse.engravers[]#", "type": "list", "position": 13},
+        {"name": "Ateliers", "path": "#mints[].name#", "type": "list", "position": 14},
+        {"name": "Références", "path": "#references[].join(' ', [catalogue.code, number])#", "type": "list", "position": 15},
+        {"name": "Image revers", "path": "#reverse.picture#", "type": "image", "position": 16},
+        {"name": "Numista", "path": "#url#", "type": "link", "position": 17}
+    ]
+}
