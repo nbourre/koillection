@@ -18,9 +18,8 @@ jobs:
     runs-on: ${{ matrix.runner }}
     strategy:
       matrix:
-        include:
-          - { arch: amd64, runner: ubuntu-latest }
-          - { arch: arm64, runner: ubuntu-24.04-arm }
+        # Fork: the published image is amd64 only, so arm64 is skipped there
+        include: ${{ fromJSON(github.repository_owner != 'benjaminjonard' && '[{"arch":"amd64","runner":"ubuntu-latest"}]' || '[{"arch":"amd64","runner":"ubuntu-latest"},{"arch":"arm64","runner":"ubuntu-24.04-arm"}]') }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -38,6 +37,8 @@ jobs:
           tags: ci-image
           push: false
           outputs: type=docker,dest=/tmp/ci-container.tar
+          cache-from: type=gha,scope=ci-${{ matrix.arch }}
+          cache-to: type=gha,scope=ci-${{ matrix.arch }},mode=max
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7
@@ -49,10 +50,11 @@ jobs:
     name: Remove Docker CI container
     if: always()
     runs-on: ubuntu-latest
-    needs: [ build_docker_ci_container, smoke_test, phpunit_mysql, phpunit_mariadb, phpunit_postgres, doctrine_schema_validator ]
+    needs: [ build_docker_ci_container, smoke_test, phpunit_mysql, phpunit_mariadb, phpunit_postgres, doctrine_schema_validator, fork_image ]
     steps:
       - uses: geekyeggo/delete-artifact@v6
         with:
+          failOnError: false
           name: |
             ci-container-amd64
             ci-container-arm64
@@ -63,9 +65,8 @@ jobs:
     needs: [ build_docker_ci_container ]
     strategy:
       matrix:
-        include:
-          - { arch: amd64, runner: ubuntu-latest }
-          - { arch: arm64, runner: ubuntu-24.04-arm }
+        # Fork: the published image is amd64 only, so arm64 is skipped there
+        include: ${{ fromJSON(github.repository_owner != 'benjaminjonard' && '[{"arch":"amd64","runner":"ubuntu-latest"}]' || '[{"arch":"amd64","runner":"ubuntu-latest"},{"arch":"arm64","runner":"ubuntu-24.04-arm"}]') }}
     services:
       postgres:
         image: postgres:18
@@ -154,7 +155,8 @@ jobs:
     needs: [ build_docker_ci_container ]
     strategy:
       matrix:
-        mysql: [ 8, 9 ]
+        # Fork: only the latest version of each engine, the full matrix runs upstream
+        mysql: ${{ fromJSON(github.repository_owner != 'benjaminjonard' && '[9]' || '[8, 9]') }}
     services:
       mysql:
         image: mysql:${{ matrix.mysql }}
@@ -209,10 +211,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        mariadb:
-          - { tag: '10', version: '10.11.0-MariaDB' }
-          - { tag: '11', version: '11.8.0-MariaDB' }
-          - { tag: '12', version: '12.0.0-MariaDB' }
+        mariadb: ${{ fromJSON(github.repository_owner != 'benjaminjonard' && '[{"tag":"12","version":"12.0.0-MariaDB"}]' || '[{"tag":"10","version":"10.11.0-MariaDB"},{"tag":"11","version":"11.8.0-MariaDB"},{"tag":"12","version":"12.0.0-MariaDB"}]') }}
     services:
       mysql:
         image: mariadb:${{ matrix.mariadb.tag }}
@@ -268,7 +267,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        postgres: [ 10, 11, 12, 13, 14, 15, 16, 17, 18 ]
+        postgres: ${{ fromJSON(github.repository_owner != 'benjaminjonard' && '[18]' || '[10, 11, 12, 13, 14, 15, 16, 17, 18]') }}
     services:
       postgres:
         image: postgres:${{ matrix.postgres }}
@@ -310,24 +309,28 @@ jobs:
             bin/console doctrine:migration:migrate --no-interaction --allow-no-migration            
             php -d memory_limit=512M ./vendor/bin/paratest --runner=WrapperRunner --passthru-php='-d memory_limit=512M'
 
-  # Fork only: build the production image and push it to ghcr.io/<owner>/koillection
-  # once every check passed on the nibotek branch. It lives here rather than in a
-  # workflow_run workflow because workflow_run only fires for workflows that exist
-  # on the default branch (1.9), which nibotek is not.
+  # Fork only: push the image that was just tested to ghcr.io/<owner>/koillection
+  # once every check passed on the nibotek branch. The CI image is built from the
+  # same Dockerfile, so it is pushed as is instead of being rebuilt. It lives here
+  # rather than in a workflow_run workflow because workflow_run only fires for
+  # workflows that exist on the default branch (1.9), which nibotek is not.
   fork_image:
-    name: Build and push fork image
+    name: Push fork image
     runs-on: ubuntu-latest
-    needs: [ security_checker, doctrine_schema_validator, phpunit_mysql, phpunit_mariadb, phpunit_postgres ]
+    needs: [ security_checker, smoke_test, doctrine_schema_validator, phpunit_mysql, phpunit_mariadb, phpunit_postgres ]
     if: github.repository_owner != 'benjaminjonard' && github.event_name == 'push' && github.ref == 'refs/heads/nibotek'
     permissions:
       contents: read
       packages: write
     steps:
-      - name: Check out the repo
-        uses: actions/checkout@v7
+      - name: Download artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: ci-container-amd64
+          path: /tmp
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+      - name: Load image
+        run: docker load --input /tmp/ci-container.tar
 
       - name: Login to GHCR
         uses: docker/login-action@v4.8.0
@@ -336,19 +339,10 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Compute image name
-        id: image
-        run: echo "name=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/koillection" >> "$GITHUB_OUTPUT"
-
-      - name: Build and push
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: Dockerfile
-          push: true
-          platforms: linux/amd64
-          tags: |
-            ${{ steps.image.outputs.name }}:latest
-            ${{ steps.image.outputs.name }}:${{ github.sha }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+      - name: Tag and push
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/koillection"
+          docker tag ci-image "$IMAGE:latest"
+          docker tag ci-image "$IMAGE:$GITHUB_SHA"
+          docker push "$IMAGE:$GITHUB_SHA"
+          docker push "$IMAGE:latest"
