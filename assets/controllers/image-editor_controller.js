@@ -103,19 +103,26 @@ export default class extends Controller {
         };
     }
 
-    // Size of the image once rotated by quarter turns (fine rotation keeps the frame)
+    // Size of the frame holding the whole rotated image: the fine angle enlarges
+    // it so that nothing is cut, the empty corners can then be cropped out
     frameSize() {
         const { width, height } = this.source;
+        const w = this.state.quarterTurns % 2 === 0 ? width : height;
+        const h = this.state.quarterTurns % 2 === 0 ? height : width;
+        const theta = this.state.angle * Math.PI / 180;
+        const cos = Math.abs(Math.cos(theta));
+        const sin = Math.abs(Math.sin(theta));
 
-        return this.state.quarterTurns % 2 === 0 ? { w: width, h: height } : { w: height, h: width };
+        return { w: w * cos + h * sin, h: w * sin + h * cos };
     }
 
     // ----- Rendering -----
 
     /**
      * Draws the transformed image (quarter turns, flips, fine angle) in a
-     * frame of the given scale. The fine angle zooms in just enough so that
-     * no empty corner shows. If a crop is given, only that part is drawn.
+     * frame of the given scale. The frame is enlarged by the fine angle, so
+     * the corners stay empty (white for JPEG, transparent otherwise). If a
+     * crop is given, only that part is drawn.
      */
     drawGeometry(scale, crop = null, opaque = false) {
         const frame = this.frameSize();
@@ -134,14 +141,11 @@ export default class extends Controller {
         }
 
         const theta = this.state.angle * Math.PI / 180;
-        const cos = Math.abs(Math.cos(theta));
-        const sin = Math.abs(Math.sin(theta));
-        const cover = Math.max((fw * cos + fh * sin) / fw, (fw * sin + fh * cos) / fh);
 
         ctx.imageSmoothingQuality = 'high';
         ctx.translate(fw / 2 - area.x * fw, fh / 2 - area.y * fh);
         ctx.rotate(theta + this.state.quarterTurns * Math.PI / 2);
-        ctx.scale((this.state.flipH ? -1 : 1) * cover * scale, (this.state.flipV ? -1 : 1) * cover * scale);
+        ctx.scale((this.state.flipH ? -1 : 1) * scale, (this.state.flipV ? -1 : 1) * scale);
         ctx.drawImage(this.source, -this.source.width / 2, -this.source.height / 2);
 
         return canvas;
@@ -345,6 +349,26 @@ export default class extends Controller {
             };
             this.drawPreview();
         }
+    }
+
+    // The frame grows with the fine angle: keep the crop at the same place and size in pixels
+    keepCrop(before) {
+        const crop = this.state.crop;
+        if (!crop) {
+            return;
+        }
+
+        const after = this.frameSize();
+        const w = Math.min(1, crop.w * before.w / after.w);
+        const h = Math.min(1, crop.h * before.h / after.h);
+        const x = 0.5 + (crop.x - 0.5) * before.w / after.w;
+        const y = 0.5 + (crop.y - 0.5) * before.h / after.h;
+        this.state.crop = {
+            x: Math.min(1 - w, Math.max(0, x)),
+            y: Math.min(1 - h, Math.max(0, y)),
+            w,
+            h,
+        };
     }
 
     toggleAutoLevels() {
@@ -585,7 +609,11 @@ export default class extends Controller {
             output.textContent = this.formatValue(name, this.state[name]);
 
             input.addEventListener('input', () => {
+                const before = this.frameSize();
                 this.state[name] = parseFloat(input.value);
+                if (name === 'angle') {
+                    this.keepCrop(before);
+                }
                 output.textContent = this.formatValue(name, this.state[name]);
                 this.showGrid = name === 'angle';
                 this.scheduleRender();
