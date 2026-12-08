@@ -21,6 +21,6 @@ Koillection already has configurable scrapers (Scrapers menu). This plugin ships
 - **`numista-api.json`**: reads the official Numista API, since numista.com pages are behind a bot check.
   1. Ask Numista for a free API key: https://en.numista.com/api/
   2. After importing the scraper, edit it and add a header `Numista-API-Key` with your key (headers are not part of exported or imported scrapers).
-  3. Paste the address of a Numista coin page, such as `https://fr.numista.com/catalogue/pieces11027.html`. With the plugin enabled, `numista.js` turns it into the API address (`https://api.numista.com/v3/types/11027?lang=fr`), keeping the page language (fr, en or es). Without the plugin, type the API address yourself.
+  3. Paste the address of a Numista coin page, such as `https://fr.numista.com/catalogue/pieces11027.html` or the short form `https://fr.numista.com/11027`. With the plugin enabled, `numista.js` turns it into the API address (`https://api.numista.com/v3/types/11027?lang=fr`), keeping the page language (fr, en or es). Without the plugin, type the API address yourself.
 
 The data labels are in French; rename them in the scraper to match the fields of your collection.
